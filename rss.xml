@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>saurabh.log</title>
+    <link>https://lohiya-saurabh.github.io</link>
+    <description>Field notes on distributed systems, backend performance, and applied AI.</description>
+    <language>en</language>
+    <atom:link href="https://lohiya-saurabh.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>My Vite Dev Server Was on the Internet for a Week. A Worm Found It.</title>
+      <link>https://lohiya-saurabh.github.io/blog/vite-dev-server-breach/</link>
+      <guid>https://lohiya-saurabh.github.io/blog/vite-dev-server-breach/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>One open tunnel, one line of config, and CVE-2026-140097.</description>
+      <category>Security</category>
+    </item>
+    <item>
+      <title>Implementing the Transactional Outbox Pattern with S3 Presigned URLs and SQS</title>
+      <link>https://lohiya-saurabh.github.io/blog/transactional-outbox-s3-sqs/</link>
+      <guid>https://lohiya-saurabh.github.io/blog/transactional-outbox-s3-sqs/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Postgres and SQS can’t share a transaction. They don’t have to.</description>
+      <category>Distributed Systems</category><category>Go</category>
+    </item>
+    <item>
+      <title>Why async def + requests.get Freezes FastAPI (and What Happens on the 41st Concurrent Request)</title>
+      <link>https://lohiya-saurabh.github.io/blog/fastapi-blocking-event-loop/</link>
+      <guid>https://lohiya-saurabh.github.io/blog/fastapi-blocking-event-loop/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>One blocking call stops everything. The fix works until request 41.</description>
+      <category>FastAPI</category>
+    </item>
+  </channel>
+</rss>
