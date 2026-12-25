@@ -67,6 +67,82 @@ function elastic(el) {
 }
 document.fonts.load('850 20px Anybody').then(() => document.querySelectorAll('.el').forEach(elastic));
 
+/* Dropdowns. The hidden select keeps the value, so the form reads it as before. */
+function dropdown(sel) {
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  const label = sel.labels[0], box = make('div', { className: 'pick' }), text = make('span', {});
+  const btn = make('button', { type: 'button', id: sel.id + '-btn', role: 'combobox', ariaHasPopup: 'listbox', ariaExpanded: 'false' });
+  const list = make('ul', { id: sel.id + '-list', role: 'listbox' });
+  const items = [...sel.options].map((o, i) => make('li', { id: `${sel.id}-${i}`, role: 'option', textContent: o.text }));
+  label.id = sel.id + '-label'; label.removeAttribute('for');
+  for (const n of [btn, list]) n.setAttribute('aria-labelledby', label.id);
+  btn.setAttribute('aria-controls', list.id);
+  btn.append(text); list.append(...items); box.append(btn, list); sel.after(box); sel.hidden = true;
+
+  let at = 0, open = false, typed = '', timer;
+  const sync = () => { text.textContent = sel.selectedOptions[0].text; items.forEach((n, i) => n.ariaSelected = String(i === sel.selectedIndex)); };
+  const move = i => {
+    at = clamp(i, 0, items.length - 1);
+    items.forEach((n, k) => n.classList.toggle('at', k === at));
+    btn.setAttribute('aria-activedescendant', items[at].id);
+    const n = items[at];
+    if (n.offsetTop < list.scrollTop) list.scrollTop = n.offsetTop;
+    else if (n.offsetTop + n.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = n.offsetTop + n.offsetHeight - list.clientHeight;
+  };
+  const show = on => {
+    if (on === open) return;
+    open = on; btn.ariaExpanded = String(on);
+    if (on) {
+      const r = btn.getBoundingClientRect(), need = list.offsetHeight + 8;
+      box.classList.toggle('up', innerHeight - r.bottom < need && r.top > need);
+      move(sel.selectedIndex);
+    } else btn.removeAttribute('aria-activedescendant');
+    box.classList.toggle('open', on);
+  };
+  const pick = i => {
+    show(false);
+    if (i === sel.selectedIndex) return;
+    sel.selectedIndex = i; sync();
+    sel.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const find = c => {
+    clearTimeout(timer); timer = setTimeout(() => typed = '', 600); typed += c.toLowerCase();
+    const same = [...typed].every(x => x === typed[0]), q = same ? typed[0] : typed, from = same ? at + 1 : at;
+    for (let k = 0; k < items.length; k++) {
+      const i = (from + k) % items.length;
+      if (items[i].textContent.toLowerCase().startsWith(q)) return move(i);
+    }
+  };
+
+  label.addEventListener('click', () => btn.focus());
+  /* Safari does not focus a clicked button, and closing depends on focus */
+  btn.addEventListener('mousedown', e => e.preventDefault());
+  btn.addEventListener('click', () => { btn.focus({ preventScroll: true }); show(!open); });
+  btn.addEventListener('blur', () => show(false));
+  btn.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey) return;
+    const k = e.key, letter = k.length === 1 && k !== ' ';
+    if (!open) {
+      if (!['ArrowDown', 'ArrowUp', 'Enter', ' ', 'Home', 'End'].includes(k) && !letter) return;
+      show(true);
+      if (k === 'Home') move(0); else if (k === 'End') move(items.length - 1); else if (letter) find(k);
+    } else if (k === 'ArrowUp' && e.altKey || k === 'Enter' || k === ' ' && !typed) pick(at);
+    else if (k === 'ArrowDown') move(at + 1);
+    else if (k === 'ArrowUp') move(at - 1);
+    else if (k === 'Home' || k === 'PageUp') move(0);
+    else if (k === 'End' || k === 'PageDown') move(items.length - 1);
+    else if (k === 'Escape') show(false);
+    else if (k === 'Tab') return pick(at);
+    else if (k.length === 1) find(k);
+    else return;
+    e.preventDefault();
+  });
+  list.addEventListener('mousedown', e => e.preventDefault()); /* keeps focus on the button */
+  items.forEach((n, i) => { n.addEventListener('pointermove', () => at !== i && move(i)); n.addEventListener('click', () => pick(i)); });
+  addEventListener('pageshow', sync); sync();
+}
+document.querySelectorAll('.ctl select').forEach(dropdown);
+
 /* cve-triagent: the real scoring table, version as documented in the README */
 const ex = document.querySelector('#explore form');
 if (ex) {

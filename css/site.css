@@ -127,6 +127,20 @@ figcaption{margin-top:14px;color:var(--soft);font-size:16px;max-width:44em}
 select,.ctl output{font:600 17px var(--text)}
 select{appearance:none;width:100%;min-height:50px;padding:0 44px 0 14px;border:2px solid currentColor;border-radius:0;color:inherit;background:linear-gradient(45deg,#0000 50%,currentColor 0) calc(100% - 22px) 55%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 0) calc(100% - 15px) 55%/7px 7px no-repeat}
 select option{color:#111;background:#fff}
+/* The dropdown. The plain select above stays as the fallback when scripts are off. */
+.pick{position:relative}
+.pick button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:8px 14px;border:2px solid currentColor;border-radius:0;background:none;color:inherit;font:600 17px/1.3 var(--text);text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.pick button::after{content:"";flex:none;width:10px;height:10px;margin:-5px 3px 0 0;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .35s var(--ease),margin .35s var(--ease)}
+.pick button:hover,.pick [aria-expanded=true]{background:var(--fg);color:var(--bg)}
+.pick [aria-expanded=true]::after{transform:rotate(225deg);margin-top:6px}
+.pick button:focus-visible{outline-color:var(--fg)}
+.pick ul{position:absolute;z-index:3;left:0;right:0;top:100%;background:var(--fg);color:var(--bg);max-height:340px;overflow-y:auto;overscroll-behavior:contain;transform-origin:top;transition:clip-path .32s var(--ease),visibility .32s;clip-path:inset(0 0 100%);visibility:hidden}
+.pick.up ul{top:auto;bottom:100%;clip-path:inset(100% 0 0)}
+.pick.open ul{clip-path:inset(0);visibility:visible}
+.pick li{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:8px 16px;font:600 17px/1.3 var(--text);cursor:pointer;background:linear-gradient(var(--bg),var(--bg)) 0/0 100% no-repeat;transition:background-size .3s var(--ease),color .12s;-webkit-tap-highlight-color:transparent}
+.pick li.at{background-size:100% 100%;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.pick li[aria-selected=true]::after{content:"";flex:none;width:8px;height:14px;margin:-4px 5px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.pick *,.pick button::after{transition:none}}
 input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) 50%/100% 4px no-repeat;cursor:grab}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:40px;background:currentColor;border:0;transition:transform .2s var(--ease)}
 input[type=range]::-moz-range-thumb{width:22px;height:40px;background:currentColor;border:0;border-radius:0}
