@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TenderPulse, a case study by Saurabh Lohiya</title>
+<meta name="description" content="How TenderPulse reads government tenders and lists every obligation with the sentence and page that states it.">
+<meta name="theme-color" content="#f9f7f3">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.el').forEach(e=>e.classList.add('on')),3000)</script>
+<script type="module" src="../../js/site.js"></script>
+</head>
+<body style="background:var(--paper)">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top paper"><a href="../../">Saurabh Lohiya</a><nav aria-label="Main"><ul><li><a href="../../#work" aria-current="page">Work</a></li><li><a href="../../#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav></header>
+<main id="main">
+<section class="f paper hero case" style="--fit:12.9vw;--max:206px">
+<h1><span class="sr">TenderPulse</span><span class="el" aria-hidden="true"><span class="l">TenderPulse</span></span></h1>
+<div class="in"><p class="lead">Upload an Indian government tender and get every obligation a bidder must meet, <mark>with the sentence and page that states it.</mark></p><p class="copy soft">My own project, built with React, NestJS, FastAPI, LangGraph, PostgreSQL and AWS. The code is not linked here.</p></div>
+</section>
+
+<section class="f deep"><div class="two"><h2>One missed line can lose the bid</h2><div><p class="lead">A tender is a package of documents, often 50 to 500 pages. The rules that decide a bid are scattered through it, repeated, and sometimes contradict each other.</p><p class="copy" style="margin-top:1.2em">Miss the deposit, a turnover threshold, or an affidavit on the right stamp paper, and the bid can be rejected. A confident wrong answer is worse than an honest gap, because nobody goes back to check it.</p></div></div></section>
+
+<section class="f paper"><div class="two"><h2>What the bid team gets</h2><p class="lead">Every obligation with its exact quote, the clauses that contradict each other, the pages that couldn’t be read, and a bid or no-bid verdict checked against the company’s own evidence.</p></div>
+<figure class="shot"><div class="wipe" style="--x:calc(11px + (100% - 22px)*.62)"><img src="../../img/tender-light.webp" width="1440" height="900" alt="The clause workspace: nine clauses from a demo tender with quotes, page numbers and conflict labels, and a notice that page 7 could not be read"><img src="../../img/tender-dark.webp" width="1440" height="900" alt=""></div>
+<label class="sr" for="wipe">Compare the light and dark themes</label><input type="range" id="wipe" min="0" max="100" value="62">
+<figcaption>The clause workspace. Drag to compare its light and dark themes. The company and tender are made up. The notice at the top says that page 7 couldn’t be read, so clauses on it are missing.</figcaption></figure></section>
+
+<section class="f" id="check" style="--bg:var(--marker);--fg:var(--ink);--soft:#4d431c"><div class="two"><h2>Never ask a model how sure it is</h2><p class="lead">A model can say 0.95 about a wrong answer. So each extracted item starts at 1.00, and code takes points off for each sign of a known mistake. Tick what went wrong.</p></div>
+<div class="tool"><form class="chk"><fieldset><legend class="sr">Signs of a mistake</legend><label for="p1"><input type="checkbox" id="p1" value="30">“Shall not” was read as “shall”<span>−0.30</span></label><label for="p2"><input type="checkbox" id="p2" value="25">The clause doesn’t support the claim<span>−0.25</span></label><label for="p3"><input type="checkbox" id="p3" value="20">A number isn’t in the clause<span>−0.20</span></label><label for="p4"><input type="checkbox" id="p4" value="15">It refers to a clause that doesn’t exist<span>−0.15</span></label><label for="p5"><input type="checkbox" id="p5" value="10">An “unless” was left out<span>−0.10</span></label></fieldset></form>
+<div><div class="score" id="conf">1.00</div><p class="band-t" id="route" role="status">Accepted. No sign of a mistake was found.</p></div></div></section>
+
+<section class="f deep"><h2>Slow work never blocks fast work</h2><p class="lead" style="margin-top:24px">The API answers in milliseconds. Reading a tender can take minutes. So the two only meet through queues, and the file never passes through the API.</p>
+<svg class="flow" viewBox="0 0 1200 400" role="img" aria-label="The browser uploads the file straight to storage and talks to the NestJS API. The API queues a job for the Python worker, which reads the file from storage and answers through a second queue. Only the API writes to PostgreSQL."><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f9f7f3"/></marker></defs><g color="#141a18"><rect x="0" y="20" width="250" height="104" fill="#f9f7f3"/><text class="t" x="20" y="64">React app</text><text x="20" y="96">Upload and review</text></g><g color="#141a18"><rect x="440" y="20" width="280" height="104" fill="#ffd452"/><text class="t" x="460" y="64">NestJS API</text><text x="460" y="96">The only writer</text></g><g color="#141a18"><rect x="920" y="20" width="280" height="104" fill="#f9f7f3"/><text class="t" x="940" y="64">Python worker</text><text x="940" y="96">Parses and extracts</text></g><g color="#f9f7f3"><rect x="0" y="276" width="250" height="104" fill="#165f49"/><text class="t" x="20" y="320">S3</text><text x="20" y="352">Holds the files</text></g><g color="#f9f7f3"><rect x="440" y="276" width="280" height="104" fill="#165f49"/><text class="t" x="460" y="320">PostgreSQL</text><text x="460" y="352">Holds the results</text></g><path class="p" d="M250 72H432" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><path class="p" d="M720 50H912" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><path class="p" d="M920 98H728" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><path class="p" d="M580 124V268" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><path class="p" d="M125 124V268" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><path class="p" d="M250 340H400V220H1060V132" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/><g color="#f9f7f3"><text x="288" y="58">Requests</text><text x="786" y="38">Job queue</text><text x="776" y="126">Result queue</text><text x="142" y="204">Direct upload</text><text x="830" y="208">Reads the file</text></g></svg>
+<ol class="steps"><li style="--c:var(--marker)"><span class="who">Browser</span><h3>Upload straight to storage</h3><p>A signed link sends the file to S3, so the API never holds a large PDF in memory.</p></li><li style="--c:var(--marker)"><span class="who">API</span><h3>Save the job and the message together</h3><p>Both go into one database transaction. If publishing fails, it is tried again and nothing is lost.</p></li><li style="--c:var(--marker)"><span class="who">Worker</span><h3>Read three pages at a time</h3><p>Eight windows run in parallel. If one fails, three pages are reported as unread, not the whole document.</p></li><li style="--c:var(--marker)"><span class="who">Worker</span><h3>Check, and ask again</h3><p>Code checks each quote against the page. Only rejected items go back to the model, at most twice.</p></li><li style="--c:var(--marker)"><span class="who">API</span><h3>Write the result</h3><p>The worker has no database access at all, because it handles files nobody has vetted.</p></li></ol></section>
+
+<section class="f paper"><div class="two"><h2>The fastest version was the wrong one</h2><div><p class="lead">A 99-page tender took almost six minutes. Most of that was waiting: one busy model locked out every other model from the same provider.</p><p class="copy" style="margin-top:1.2em">I tracked limits for each model and ran more pages in parallel. Another model was twice as fast again, and even returned more items. But it kept missing the same obligations, such as the turnover requirement and the performance security. I took it out.</p></div></div>
+<div class="time"><p><b>347 s</b>Before<i style="--w:100%;--c:#b9beb6"></i></p><p><b>144 to 151 s</b>After, with every page read<i style="--w:43.5%;--c:var(--green)"></i></p><p><b>74 s</b>Rejected: it found the core obligations 5 to 13 points less often than two normal runs agree<i style="--w:21.3%;--c:var(--marker)"></i></p></div>
+<p class="small soft" style="margin-top:26px">Measured on my development setup on 27 October 2026, on free model plans. The middle bar is drawn at 151 s.</p></section>
+
+<section class="f deep"><h2>Decisions I would make again</h2>
+<div class="dec"><div><h3>The model never states a page</h3><p>It returns the id of a block of text, and code looks up the page and clause. A real quote can’t end up with an invented address.</p></div>
+<div><h3>The verdict is arithmetic</h3><p>The model extracts the threshold. Code compares it with the company’s figures. When something is uncertain, the answer is never “go”.</p></div>
+<div><h3>No fallback answers</h3><p>If no model gives a valid answer, those pages are reported as failed. “Not stated” stays “not stated” all the way to the screen.</p></div>
+<div><h3>Reviews survive a re-run</h3><p>Each clause is identified by where it sits in the document. Processing it again never overwrites what a person decided.</p></div></div>
+<div class="two" style="margin-top:clamp(64px,8vw,120px)"><h2>What is still open</h2><p class="lead">My quality check measures whether runs agree with each other, not whether they are right. The next step is a labelled set, built from the decisions reviewers make.</p></div></section>
+</main>
+<a class="next f black" href="../cve-triagent/"><span class="lead">Next project</span><h2>cve-triagent</h2></a>
+<footer class="f blue" id="contact">
+<h2>Say hello</h2>
+<a class="gh" href="https://github.com/lohiya-saurabh" style="margin-top:clamp(24px,3vw,48px)"><span class="sr">lohiya-saurabh on GitHub</span><span class="el" aria-hidden="true"><span class="l">lohiya-saurabh</span></span></a>
+<div class="foot"><a class="ul" style="font-weight:700" href="https://www.linkedin.com/in/saurabh-lohiya/">Connect on LinkedIn</a><span class="soft small">Set in Anybody and Schibsted Grotesk, both open source.</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurabh Lohiya, full-stack and AI engineer</title>
+<meta name="description" content="Portfolio of Saurabh Lohiya, a full-stack and AI engineer. Case studies of cve-triagent and TenderPulse.">
+<meta name="theme-color" content="#2a2ae0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.querySelectorAll('.el').forEach(e=>e.classList.add('on')),3000)</script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top blue"><a href="./">Saurabh Lohiya</a><nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav></header>
+<main id="main">
+<section class="f blue hero">
+<h1><span class="sr">Software that shows its proof</span><span class="el" aria-hidden="true"><span class="l">Software</span><span class="l">that shows</span><span class="l">its proof</span></span></h1>
+<div class="in"><p class="lead">I’m Saurabh Lohiya, a full-stack and AI engineer. I build tools where a language model helps with the reading, plain code makes the call, and a person has the last word.</p>
+<div class="btns"><a class="btn" href="#work" data-t="See the work">See the work</a></div></div>
+</section>
+
+<div id="work">
+<a class="world f black" href="work/cve-triagent/">
+<div class="head"><h2>cve-triagent</h2><div><p class="lead">Finds the known vulnerabilities in a project, then helps you decide which one to fix first.</p><span class="go"><span class="ul">Read the case study</span></span></div></div>
+<div class="bars" role="img" aria-label="24 known vulnerabilities in the demo: 2 critical, 7 high, 14 medium, 1 low">
+<div style="--c:var(--red);--h:8%"><b>2</b><span>Critical</span><i></i></div><div style="--c:var(--orange);--h:27%"><b>7</b><span>High</span><i></i></div><div style="--c:var(--yellow);--h:54%"><b>14</b><span>Medium</span><i></i></div><div style="--c:var(--sky);--h:4%"><b>1</b><span>Low</span><i></i></div></div>
+</a>
+<a class="world f paper" href="work/tenderpulse/">
+<div class="head"><h2>TenderPulse</h2><div><p class="lead">Reads a government tender and lists everything a bidder must do, with the sentence and page that says so.</p><span class="go"><span class="ul">Read the case study</span></span></div></div>
+<div class="clash"><div><p>Deposit EMD of <mark>Rs&nbsp;7,500</mark> online; without it the bid is rejected.</p><cite>Clause 2.1, page 1</cite></div><div><p>EMD is <mark>Rs&nbsp;12,500</mark> (2.5% of estimated value).</p><cite>Clause A1.1, page 3</cite></div></div>
+<p class="verdict">One tender, two different deposits. TenderPulse flags the conflict instead of picking one.</p>
+<p class="note small soft">From the demo tender. EMD is the earnest money deposit a bidder pays to take part.</p>
+</a>
+</div>
+
+<section class="f pink" aria-labelledby="how">
+<h2 id="how">Both follow the same rule</h2>
+<div class="rule"><h3>Models read</h3><p><strong>cve-triagent</strong>The model may make up to four extra searches in the code. Then it writes the report as a list of claims, each with a citation.</p><p><strong>TenderPulse</strong>The model reads three pages at a time and turns them into obligations, each with an exact quote.</p></div>
+<div class="rule"><h3>Code decides</h3><p><strong>cve-triagent</strong>The score is finished before the model starts, so the model has no way to change it.</p><p><strong>TenderPulse</strong>Eligibility is arithmetic. The model’s output has no field for a verdict, so it can’t give one.</p></div>
+<div class="rule"><h3>People sign</h3><p><strong>cve-triagent</strong>The run pauses, even through a restart, until someone approves, corrects or rejects it.</p><p><strong>TenderPulse</strong>Reviewers confirm each clause against the page it came from.</p></div>
+</section>
+
+<section class="f blue about" id="about">
+<h2>About</h2>
+<div><p class="lead">I work across the whole stack, from the interface to the queue behind it. What I care about most is software that says plainly what it knows, what it doesn’t, and where each answer came from.</p>
+<div class="kv"><p><strong>In cve-triagent</strong>Python, LangGraph, MCP, SQLite, Docker, and a web page in plain HTML, CSS and JavaScript</p><p><strong>In TenderPulse</strong>React, NestJS, FastAPI, LangGraph, PostgreSQL, AWS and Terraform</p></div></div>
+</section>
+</main>
+<footer class="f blue" id="contact">
+<h2>Say hello</h2>
+<a class="gh" href="https://github.com/lohiya-saurabh" style="margin-top:clamp(24px,3vw,48px)"><span class="sr">lohiya-saurabh on GitHub</span><span class="el" aria-hidden="true"><span class="l">lohiya-saurabh</span></span></a>
+<div class="foot"><a class="ul" style="font-weight:700" href="https://www.linkedin.com/in/saurabh-lohiya/">Connect on LinkedIn</a><span class="soft small">Set in Anybody and Schibsted Grotesk, both open source.</span></div>
+</footer>
+</body>
+</html>
