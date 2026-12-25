@@ -98,7 +98,9 @@ mark{color:inherit;background:linear-gradient(var(--marker),var(--marker)) 0 58%
 footer .el{--fs:clamp(40px,12.6vw,206px)}
 footer .gh{display:block;text-decoration:none;color:inherit}
 footer.f{padding-block:clamp(56px,7vw,110px) 28px}
-.foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;margin-top:clamp(30px,4vw,60px)}
+.foot{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:clamp(30px,4vw,60px)}
+
+.foot .soft{margin-left:auto}
 
 /* Case studies */
 .case .el{--fs:clamp(42px,var(--fit),var(--max))}
@@ -160,7 +162,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scaleX(1.5)}
   .tool{align-items:start}.flow{display:none}
   .clash{gap:36px}
 }
-@media(max-width:480px){.top{flex-wrap:nowrap;font-size:16px;gap:12px}.top ul{gap:15px}.top a{white-space:nowrap}.hero.case .el{--fs:14.2vw}.kv{grid-template-columns:minmax(0,1fr)}.parts{font-size:14px;hyphens:auto}.bars b{font-size:17vw}.btn{padding-inline:20px}}
+@media(max-width:480px){.foot .soft{margin-left:0}.top .wide{display:none}.top{flex-wrap:nowrap;font-size:16px;gap:12px}.top ul{gap:15px}.top a{white-space:nowrap}.hero.case .el{--fs:14.2vw}.kv{grid-template-columns:minmax(0,1fr)}.parts{font-size:14px;hyphens:auto}.bars b{font-size:17vw}.btn{padding-inline:20px}}
 
 /* Opening a project: its colour grows to fill the screen, and the next page starts in that colour */
 .fill{position:fixed;inset:0;z-index:8;pointer-events:none}
