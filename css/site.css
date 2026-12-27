@@ -120,6 +120,18 @@ figcaption{margin-top:14px;color:var(--soft);font-size:16px;max-width:44em}
 .dec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) 6vw;margin-top:clamp(36px,4vw,64px)}
 .dec p{margin-top:10px}
 
+/* Scan results: one row per project, with its bar under the name */
+.res{margin-top:clamp(40px,5vw,72px)}
+.res table{width:100%;border-collapse:collapse}
+.res th,.res td{padding:14px 0 14px clamp(8px,2vw,32px);text-align:right;vertical-align:top;font-weight:500;border-top:1px solid color-mix(in srgb,var(--fg) 32%,transparent)}
+.res th:first-child{width:46%;padding-left:0;text-align:left}
+.res thead th{border:0;font-size:16px;line-height:1.25;font-weight:700;vertical-align:bottom}
+.res tbody th{font:760 clamp(19px,1.75vw,27px)/1.15 var(--display);font-stretch:108%}
+.res td{font-size:clamp(17px,1.5vw,22px)}.res td b{font-weight:800}
+.res i{display:block;height:12px;margin-top:10px;width:var(--w);background:linear-gradient(90deg,var(--fg) var(--r),color-mix(in srgb,var(--fg) 34%,transparent) 0);transform-origin:left}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,60px)}
+.cases b{display:block;font:900 clamp(72px,9vw,150px)/.8 var(--display);font-stretch:66%;margin-bottom:22px}.cases p{margin-top:10px}
+
 /* Tools the reader can use */
 .tool{display:grid;grid-template-columns:5fr 7fr;gap:40px 5vw;margin-top:clamp(36px,4vw,60px);align-items:end}
 .ctl{display:grid;gap:20px}
@@ -168,6 +180,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scaleX(1.5)}
 .next:hover h2,.next:focus-visible h2{font-stretch:102%}.next:focus-visible{outline-offset:-8px}
 
 @media(max-width:820px){
+  .cases{grid-template-columns:minmax(0,1fr)}
   body{font-size:17px}
   .hero .in,.case .in,.world .head,.rule,.about,.two,.tool,.pair,.dec,.clash{grid-template-columns:minmax(0,1fr)}
   .hero .btns,.case .btns{justify-content:flex-start}
@@ -176,7 +189,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scaleX(1.5)}
   .tool{align-items:start}.flow{display:none}
   .clash{gap:36px}
 }
-@media(max-width:480px){.foot .soft{margin-left:0}.top .wide{display:none}.top{flex-wrap:nowrap;font-size:16px;gap:12px}.top ul{gap:15px}.top a{white-space:nowrap}.hero.case .el{--fs:14.2vw}.kv{grid-template-columns:minmax(0,1fr)}.parts{font-size:14px;hyphens:auto}.bars b{font-size:17vw}.btn{padding-inline:20px}}
+@media(max-width:480px){.res thead th{font-size:clamp(12px,3.7vw,14px)}.res th:first-child{width:40%}.res :is(th,td):nth-child(2){display:none}.res th,.res td{padding-left:7px}.res tbody th{font-size:clamp(14px,4.4vw,17px);font-stretch:96%}.foot .soft{margin-left:0}.top .wide{display:none}.top{flex-wrap:nowrap;font-size:16px;gap:12px}.top ul{gap:15px}.top a{white-space:nowrap}.hero.case .el{--fs:14.2vw}.kv{grid-template-columns:minmax(0,1fr)}.parts{font-size:14px;hyphens:auto}.bars b{font-size:17vw}.btn{padding-inline:20px}}
 
 /* Opening a project: its colour grows to fill the screen, and the next page starts in that colour */
 .fill{position:fixed;inset:0;z-index:8;pointer-events:none}
@@ -190,7 +203,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scaleX(1.5)}
     mark{animation:sweep linear both;animation-timeline:view();animation-range:cover 12% cover 34%}
     .clash p:nth-child(1) mark,.clash div:nth-child(2) mark{animation-range:cover 18% cover 40%}
     .shot img:not(.wipe img){animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-    .time i{animation:out linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    .time i,.res i{animation:out linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
   }
 }
 @keyframes up{from{height:0}}
@@ -199,5 +212,5 @@ input[type=range]:active::-webkit-slider-thumb{transform:scaleX(1.5)}
 @keyframes open{from{clip-path:inset(12% 9% 0)}to{clip-path:inset(0)}}
 @keyframes out{from{transform:scaleX(.04)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}}
-@media(forced-colors:active){.bars i,.time i,.parts i,.who{forced-color-adjust:none}}
+@media(forced-colors:active){.bars i,.time i,.res i,.parts i,.who{forced-color-adjust:none}}
 .nb{white-space:nowrap}

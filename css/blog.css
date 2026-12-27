@@ -84,3 +84,6 @@ dialog [role=group]>p{font-size:15px;font-weight:700;color:var(--navy)}
 @media(max-width:350px){main>header h1{font-size:34px}.top-bar,.top-bar button{font-size:15px}.top-bar,.top-bar>div,.top-bar nav{gap:9px}.top-bar button{padding:0 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section>ul h2,.top-bar *{transition:none}}
 section>[role=group] button:focus-visible{outline-color:#fff}
+
+/* The font's fixed-width digits leave gaps around the decimal point */
+table,table :is(th,td){font-variant-numeric:normal!important}
